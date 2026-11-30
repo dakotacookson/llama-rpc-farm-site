@@ -226,7 +226,7 @@
       <div class="section-intro reveal">
         <p class="eyebrow"><span class="eyebrow-index">02</span> Built for real rigs</p>
         <h2>Serious infrastructure.<br>Not a science project.</h2>
-        <p>Every surface is designed to make a heterogeneous pile of hardware feel like one deliberate machine.</p>
+        <p>Every surface is designed to make a heterogeneous pile of hardware feel like one deliberate machine. Placement is chosen per model: fit it on one box, borrow VRAM across peers, replicate it for throughput, or route different models to different machines.</p>
       </div>
 
       <div class="bento">
@@ -236,7 +236,7 @@
           </div>
           <div>
             <h3>One API. Every machine.</h3>
-            <p>Route chat, embeddings, and completions through one OpenAI + Anthropic surface. llama-swap decides which model wakes up and where it lives. The Connect tab generates configs for Claude Code, Open WebUI, Continue, and more.</p>
+            <p>Route chat, embeddings, and completions through one OpenAI + Anthropic surface. Each model can target its own machines, GPU chips, and launch shape; llama-swap wakes the model named in the request. The Connect tab generates configs for Claude Code, Open WebUI, Continue, and more.</p>
           </div>
           <div class="api-lines" aria-hidden="true">
             <span>POST /v1/chat/completions</span><span>POST /v1/messages</span><span>GET /v1/models</span>
@@ -258,8 +258,8 @@
           <div class="feature-icon">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
           </div>
-          <h3>RPC without the ritual</h3>
-          <p>Agents, binaries, builds, and launch configs are handled for you. Split a model across machines with RPC, or run full replicas and load-balance requests across them. CUDA, ROCm, Vulkan, and mixed vendors are all first-class citizens.</p>
+          <h3>Split, replicate, or route</h3>
+          <p>Agents, binaries, builds, and launch configs are handled for you. Pool VRAM across machines with RPC, run full replicas behind one name, or keep a different model on every box. CUDA, ROCm, Vulkan, Metal, and CPU-only peers are all first-class.</p>
         </article>
 
         <article class="feature reveal">
@@ -295,6 +295,66 @@
           <h3>CLI when you want it</h3>
           <p><code>farmctl</code> speaks the same API as the dashboard. Script status checks, warm a model, or snapshot the farm for support without opening a browser.</p>
         </article>
+      </div>
+
+      <div class="deploy-panel reveal">
+        <div class="deploy-head">
+          <div>
+            <p class="eyebrow small">Deployment shapes</p>
+            <h3>Pool it. Copy it. Or route it.<br>Placement is per model.</h3>
+          </div>
+          <p>One endpoint, not one shape. A small model can live on a single GPU; a giant can borrow VRAM from three boxes over RPC; a busy model can run as full replicas behind one public name. Pick per model — the gateway keeps the details straight.</p>
+        </div>
+        <div class="deploy-modes">
+          <article class="deploy-mode">
+            <div class="deploy-mode-top"><span class="deploy-tag">RPC sharding</span><code>launch_mode: rpc</code></div>
+            <div class="topo topo-rpc" aria-hidden="true">
+              <div class="topo-model"><span>one model</span><i></i><i></i><i></i></div>
+              <div class="topo-peer-row"><span>aibox1 · CUDA0</span><span>aibox3 · CUDA0</span><span>jetson · RAM</span></div>
+            </div>
+            <h4>Borrow VRAM from the whole house</h4>
+            <p>llama-server stays on the host and attaches RPC backends on peers, pooling their GPUs and host RAM into one address space. Tensor placement is automatic, VRAM-aware, or an explicit split like <code>8,10,10</code>.</p>
+            <ul class="deploy-points">
+              <li>Runs models no single box can hold</li>
+              <li>Optional mutual-TLS transport</li>
+              <li>Trades tokens/sec for reach</li>
+            </ul>
+          </article>
+          <article class="deploy-mode">
+            <div class="deploy-mode-top"><span class="deploy-tag">Full replicas</span><code>load_balance: true</code></div>
+            <div class="topo topo-lb" aria-hidden="true">
+              <div class="topo-gw">gateway</div>
+              <div class="topo-fan"><i></i><i></i><i></i></div>
+              <div class="topo-copies"><span>full copy</span><span>full copy</span><span>full copy</span></div>
+            </div>
+            <h4>Scale throughput, not context</h4>
+            <p>When a model fits in more than one place, every selected machine loads a complete copy under one public name. The gateway spreads requests with <code>least_inflight</code> or <code>round_robin</code> and a soft per-replica cap.</p>
+            <ul class="deploy-points">
+              <li>Prewarm every replica from one action</li>
+              <li>Keep-warm TTL 0 for instant swaps</li>
+              <li>Clients see one model id</li>
+            </ul>
+          </article>
+          <article class="deploy-mode">
+            <div class="deploy-mode-top"><span class="deploy-tag">Model routing</span><code>one config per model</code></div>
+            <div class="topo topo-route" aria-hidden="true">
+              <div class="topo-gw">gateway</div>
+              <div class="topo-routes"><span>27B chat · aibox1</span><span>coder · aibox3</span><span>embed · jetson</span></div>
+            </div>
+            <h4>A different model on every box</h4>
+            <p>Run several models across the fleet at once. llama-swap holds the catalog and wakes the model named in the request; groups decide what may co-serve, swap, or stay exclusive.</p>
+            <ul class="deploy-points">
+              <li>Per-model servers + device chips</li>
+              <li>Variants for alternate placements</li>
+              <li>One OpenAI + Anthropic surface</li>
+            </ul>
+          </article>
+        </div>
+        <div class="deploy-verse">
+          <div><span class="verse-label">Shapes</span><span>single box · remote-local · RPC shard · full replicas · variants · custom runtime / MLX</span></div>
+          <div><span class="verse-label">Hardware</span><span>CUDA · ROCm · Vulkan · Metal · CPU-only · mixed vendors</span></div>
+          <div><span class="verse-label">Placement</span><span>auto · VRAM-aware fit · explicit split · per-machine GPU/RAM chips</span></div>
+        </div>
       </div>
     </section>
 
