@@ -1457,3 +1457,11 @@ h1 {
 .addon-cta p { margin:0; color:var(--muted); max-width:640px; }
 .addon-cta .btn { margin-left:auto; }
 @media (max-width:760px) { #addons .addon-gallery { grid-template-columns:1fr; } .addon-shot-wide { grid-column:auto; } .addon-cta .btn { margin-left:0; } }
+
+/* Nav: never split a link label across lines */
+.site-nav { gap: 2px; }
+.site-nav a { white-space: nowrap; flex-shrink: 0; padding: 8px 10px; }
+@media (max-width: 1200px) {
+  .site-nav { gap: 0; }
+  .site-nav a { padding: 8px 8px; font-size: 12.8px; }
+}
