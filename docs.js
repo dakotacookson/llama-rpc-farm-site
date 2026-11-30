@@ -15,8 +15,10 @@
   const menu = document.getElementById("docs-menu");
   const search = document.getElementById("docs-search");
 
-  const links = [...document.querySelectorAll("[data-doc]")];
-  const titles = new Map(links.map((a) => [a.dataset.doc, a.textContent.trim()]));
+  const nav = document.getElementById("docs-nav");
+  const API = `https://api.github.com/repos/${REPO}/contents/docs?ref=${BRANCH}`;
+  let links = [...document.querySelectorAll("#docs-nav [data-doc]")];
+  let titles = new Map(links.map((a) => [a.dataset.doc, a.textContent.trim()]));
   const cache = new Map();
   let activeSlug = "";
 
@@ -72,6 +74,84 @@
       .trim()
       .replace(/\s+/g, "-")
       .replace(/-+/g, "-");
+  }
+
+
+  const ACRONYMS = new Set(["rpc", "api", "cli", "faq", "gpu", "e2e", "mcp",
+    "mlx", "sse", "tls", "ssh", "cpu", "cuda", "rocm", "vulkan", "ui",
+    "json", "http", "https", "db"]);
+
+  function prettify(slug) {
+    return String(slug).split("-").map((w) => {
+      if (!w) return w;
+      return ACRONYMS.has(w) ? w.toUpperCase()
+        : w[0].toUpperCase() + w.slice(1);
+    }).join(" ");
+  }
+
+  function parseReadmeTable(md) {
+    const out = new Map();
+    const re = /^\|\s*\[([^\]]+)\]\(([^)]+?\.md)(?:#[^)]*)?\)\s*\|\s*(.+?)\s*\|\s*$/gm;
+    let m;
+    while ((m = re.exec(md || ""))) {
+      const file = m[2].replace(/^\.\//, "");
+      if (file.includes("/") && !file.startsWith("docs/")) continue;
+      const slug = file.split("/").pop().replace(/\.md$/i, "");
+      if (!slug || slug === "README") continue;
+      out.set(slug, {
+        title: m[1].trim(),
+        desc: m[3].replace(/\s+/g, " ").trim(),
+      });
+    }
+    return out;
+  }
+
+  function refreshLinkCache() {
+    links = [...document.querySelectorAll("#docs-nav [data-doc]")];
+    titles = new Map(links.map((a) => [a.dataset.doc, a.textContent.trim()]));
+  }
+
+  async function enhanceNav() {
+    if (!nav) return;
+    try {
+      const bust = Date.now();
+      const [readmeRes, apiRes] = await Promise.all([
+        fetch(`${RAW}README.md?cachebust=${bust}`, { cache: "no-store" }),
+        fetch(`${API}&cachebust=${bust}`, {
+          cache: "no-store",
+          headers: { Accept: "application/vnd.github+json" },
+        }),
+      ]);
+      const meta = readmeRes.ok ? parseReadmeTable(await readmeRes.text())
+        : new Map();
+      const entries = apiRes.ok ? await apiRes.json() : [];
+      if (!Array.isArray(entries)) return;
+      const known = new Set(
+        [...nav.querySelectorAll("[data-doc]")].map((a) => a.dataset.doc));
+      const missing = entries
+        .filter((e) => e && e.type === "file" && /\.md$/i.test(e.name || ""))
+        .map((e) => e.name.replace(/\.md$/i, ""))
+        .filter((slug) => slug && slug !== "README" && !known.has(slug))
+        .sort();
+      if (!missing.length) return;
+      let group = [...nav.querySelectorAll(".docs-group")]
+        .find((g) => g.querySelector("strong")?.textContent.trim() === "More docs");
+      if (!group) {
+        group = document.createElement("div");
+        group.className = "docs-group";
+        group.innerHTML = "<strong>More docs</strong>";
+        nav.appendChild(group);
+      }
+      missing.forEach((slug) => {
+        const item = meta.get(slug);
+        const a = document.createElement("a");
+        a.href = `#${slug}`;
+        a.dataset.doc = slug;
+        a.textContent = item?.title || prettify(slug);
+        if (item?.desc) a.title = item.desc;
+        group.appendChild(a);
+      });
+    } catch (_) { /* static nav remains usable */ }
   }
 
   function rewriteLinks(root) {
@@ -179,14 +259,16 @@
     }
   }
 
-  links.forEach((a) => {
-    a.addEventListener("click", (e) => {
+  if (nav) {
+    nav.addEventListener("click", (e) => {
+      const a = e.target.closest("[data-doc]");
+      if (!a) return;
       const slug = a.dataset.doc;
       if (!slug) return;
       e.preventDefault();
       loadDoc(slug);
     });
-  });
+  }
 
   window.addEventListener("hashchange", () => {
     const hash = decodeURIComponent((location.hash || "").replace(/^#/, ""));
@@ -235,5 +317,10 @@
     });
   }
 
-  loadDoc(currentSlug());
+  (async function boot() {
+    refreshLinkCache();
+    await enhanceNav();
+    refreshLinkCache();
+    loadDoc(currentSlug());
+  })();
 })();
