@@ -36,6 +36,7 @@
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <a href="#platform">Platform</a>
         <a href="#features">Features</a>
+        <a href="#addons">Addons</a>
         <a href="#themes">Themes</a>
         <a href="#quickstart">Quickstart</a>
         <a href="#install">Install Farm</a>
@@ -294,6 +295,46 @@
           <h3>CLI when you want it</h3>
           <p><code>farmctl</code> speaks the same API as the dashboard. Script status checks, warm a model, or snapshot the farm for support without opening a browser.</p>
         </article>
+      </div>
+    </section>
+
+    <section class="section shell" id="addons">
+      <div class="section-intro reveal">
+        <p class="eyebrow"><span class="eyebrow-index">+</span> Farm Addons</p>
+        <h2>One control plane.<br>MCP, Skills, and Memory.</h2>
+        <p>Host MCP servers behind a single keyed endpoint, serve Agent Skills to any client from a scoped catalog, and run a real retrieval stack: Docker-managed Qdrant, an Obsidian vault provider, and a live 3D memory visualizer. Every provider and collection is gated per access key.</p>
+      </div>
+
+      <div class="addon-gallery">
+        <figure class="addon-shot addon-shot-wide reveal">
+          <img src="assets/addons-memory-hub.png" alt="Memory hub: providers running, Qdrant collections, Obsidian notes, visualizer status">
+          <figcaption><b>Memory hub</b> — live status for RAG, Graph, and the visualizer. Providers and collections are scoped to each access key.</figcaption>
+        </figure>
+        <figure class="addon-shot reveal">
+          <img src="assets/addons-qdrant.png" alt="Qdrant RAG provider: Docker lifecycle, collections and config">
+          <figcaption><b>RAG · Qdrant</b> — Docker-managed vector store with editable Docker config, loopback binding, service API key, and collections.</figcaption>
+        </figure>
+        <figure class="addon-shot reveal">
+          <img src="assets/addons-obsidian.png" alt="Obsidian graph provider: status, install, vault and REST settings">
+          <figcaption><b>Graph · Obsidian</b> — install and run the desktop app headless, point it at a vault, and track reads/writes without a proxy.</figcaption>
+        </figure>
+        <figure class="addon-shot reveal">
+          <img src="assets/addons-points.png" alt="Memory Visualize Points: projected vector cloud with nearest-neighbour links">
+          <figcaption><b>Memory Visualize · Points</b> — projected vectors with nearest-neighbour links; active hits fire in the theme accent.</figcaption>
+        </figure>
+        <figure class="addon-shot reveal">
+          <img src="assets/addons-brain.png" alt="Memory Visualize Brain: 3D wireframe brain with points on the cortical surface">
+          <figcaption><b>Memory Visualize · Brain</b> — a 3D wireframe brain with points on the cortical surface; used regions light up like neurons firing.</figcaption>
+        </figure>
+      </div>
+
+      <div class="addon-cta reveal">
+        <div>
+          <h3>More addons? Bring them on.</h3>
+          <p>We accept PRs for new provider backends (vector stores, graph/memory systems), runtimes, and client integrations. Add a provider module with status/config hooks, or open an issue to request one.</p>
+        </div>
+        <a class="btn btn-primary" href="https://github.com/dakotacookson/Llama-RPC-Farm/pulls" target="_blank" rel="noopener">Open a PR</a>
+        <a class="btn btn-ghost" href="https://github.com/dakotacookson/Llama-RPC-Farm/issues" target="_blank" rel="noopener">Request an addon</a>
       </div>
     </section>
 
