@@ -293,7 +293,15 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="m7 9 3 3-3 3M13 15h4"/></svg>
           </div>
           <h3>CLI when you want it</h3>
-          <p><code>farmctl</code> speaks the same API as the dashboard. Script status checks, warm a model, or snapshot the farm for support without opening a browser.</p>
+          <p><code>farmctl</code> speaks the same API as the dashboard. Script status checks, warm a model, run a tune, stream an Assistant reply, drive Open Terminal, inspect addons, or snapshot the farm without opening a browser.</p>
+        </article>
+
+        <article class="feature reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M4 5h16v11H8l-4 4V5Zm4 4h8M8 12h5"/></svg>
+          </div>
+          <h3>One assistant, real tools</h3>
+          <p>A per-user Assistant across chat, vision, audio dictation, document memory, Skills, MCP tools, and an optional sandboxed terminal. Thinking, tool traces, artifacts, and encrypted history stay scoped to the signed-in user.</p>
         </article>
       </div>
 
@@ -361,8 +369,8 @@
     <section class="section shell" id="addons">
       <div class="section-intro reveal">
         <p class="eyebrow"><span class="eyebrow-index">+</span> Farm Addons</p>
-        <h2>One control plane.<br>MCP, Skills, and Memory.</h2>
-        <p>Host MCP servers behind a single keyed endpoint, serve Agent Skills to any client from a scoped catalog, and run a real retrieval stack: Docker-managed Qdrant, an Obsidian vault provider, and a live 3D memory visualizer. Every provider and collection is gated per access key.</p>
+        <h2>One control plane.<br>MCP, Skills, Memory, and Terminals.</h2>
+        <p>Host MCP servers behind a single keyed endpoint, serve Agent Skills to any client from a scoped catalog, run a real retrieval stack with a live 3D memory visualizer, and give each user a Docker-managed Open Terminal sandbox with per-user artifacts. Every provider, collection, and sandbox is gated per access key.</p>
       </div>
 
       <div class="addon-gallery">
@@ -721,7 +729,11 @@
           <div class="cli-command"><code>farmctl models</code><span>configured models and variants</span></div>
           <div class="cli-command"><code>farmctl start</code><span>start the daemon, no warmup</span></div>
           <div class="cli-command"><code>farmctl launch --model ID</code><span>warm one model</span></div>
-          <div class="cli-command"><code>farmctl unload ID</code><span>free its VRAM / RAM</span></div>
+          <div class="cli-command"><code>farmctl tune ID --start --wait</code><span>benchmark and save the winner</span></div>
+          <div class="cli-command"><code>farmctl assistant --config</code><span>models, tools, and memory</span></div>
+          <div class="cli-command"><code>farmctl ask "..." --model ID</code><span>stream one Assistant reply</span></div>
+          <div class="cli-command"><code>farmctl terminal --exec "pwd"</code><span>run in the sandbox</span></div>
+          <div class="cli-command"><code>farmctl addons --compatibility</code><span>platform/ARM support</span></div>
           <div class="cli-command"><code>farmctl doctor</code><span>readiness checklist</span></div>
         </div>
         <div class="cli-terminal reveal">
@@ -736,6 +748,8 @@
 <span class="out-dim">vram</span>        186 GB used / 256 GB
 <span class="prompt">$</span> farmctl launch --model qwen3-32b
 <span class="out-good">✓</span> qwen3-32b loaded on aibox-01 <span class="out-dim">(18.4s)</span>
+<span class="prompt">$</span> farmctl tune qwen3-4b --start --wait
+<span class="out-dim">tune</span> <span class="out-accent">done</span> · 41.2 tok/s · PP 1830 tok/s
 <span class="prompt">$</span> <span class="caret"></span></code></pre>
         </div>
       </div>
