@@ -1037,8 +1037,8 @@ function floatShape(kind) {
       if (kind === "companion-android") return n.startsWith("llama-farm-chat-companion-") && n.endsWith("-android.apk");
       if (kind === "companion-windows") return n.startsWith("llama-farm-chat-companion-") && n.includes("-win-") && n.endsWith("-setup.exe");
       if (kind === "companion-macos") return n.startsWith("llama-farm-chat-companion-") && n.includes("-mac-") && n.endsWith(".dmg");
-      if (kind === "companion-linux") return n.startsWith("llama-farm-chat-companion-") && n.includes("-linux-x86_64") && n.endsWith(".AppImage");
-      if (kind === "companion-linux-arm64") return n.startsWith("llama-farm-chat-companion-") && n.includes("-linux-arm64") && n.endsWith(".AppImage");
+      if (kind === "companion-linux") return n.startsWith("llama-farm-chat-companion-") && n.includes("-linux-x86_64") && n.endsWith(".appimage");
+      if (kind === "companion-linux-arm64") return n.startsWith("llama-farm-chat-companion-") && n.includes("-linux-arm64") && n.endsWith(".appimage");
       return false;
     });
   }
