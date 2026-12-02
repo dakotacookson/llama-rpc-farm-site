@@ -997,9 +997,12 @@ function floatShape(kind) {
   /* ------------------------------------------------------------ */
   const releaseChip = $("#release-chip");
   const releaseVersion = $("#release-version");
-  const downloadCards = $$(".download-card");
+  const downloadCards = $$(".download-card:not([data-companion])");
+  const companionCards = $$(".download-card[data-companion]");
   const RELEASES_API =
     "https://api.github.com/repos/dakotacookson/Llama-RPC-Farm/releases?per_page=20";
+  const COMPANION_RELEASES_API =
+    "https://api.github.com/repos/dakotacookson/llama-farm-chat-companion/releases?per_page=20";
 
   function formatBytes(bytes) {
     if (!Number.isFinite(bytes) || bytes <= 0) return "";
@@ -1031,19 +1034,26 @@ function floatShape(kind) {
       if (kind === "agent-linux") return n.startsWith("llama-rpc-farm-agent_") && n.endsWith("_amd64.deb");
       if (kind === "agent-linux-arm64") return n.startsWith("llama-rpc-farm-agent_") && n.endsWith("_arm64.deb");
       if (kind === "agent-source") return n.startsWith("llama_rpc_farm_agent-") && n.endsWith(".whl");
+      if (kind === "companion-android") return n.startsWith("llama-farm-chat-companion-") && n.endsWith("-android.apk");
+      if (kind === "companion-windows") return n.startsWith("llama-farm-chat-companion-") && n.includes("-win-") && n.endsWith("-setup.exe");
+      if (kind === "companion-macos") return n.startsWith("llama-farm-chat-companion-") && n.includes("-mac-") && n.endsWith(".dmg");
+      if (kind === "companion-linux") return n.startsWith("llama-farm-chat-companion-") && n.includes("-linux-x86_64") && n.endsWith(".AppImage");
+      if (kind === "companion-linux-arm64") return n.startsWith("llama-farm-chat-companion-") && n.includes("-linux-arm64") && n.endsWith(".AppImage");
       return false;
     });
   }
 
-  function paintRelease(data) {
+  function paintRelease(data, cards = downloadCards, paintChip = true) {
     if (!data || !data.tag_name) return;
     const tag = String(data.tag_name);
     const version = tag.replace(/^release-/, "");
     const label = `v${version}`;
-    if (releaseChip) releaseChip.textContent = label;
-    if (releaseVersion) releaseVersion.textContent = label;
+    if (paintChip) {
+      if (releaseChip) releaseChip.textContent = label;
+      if (releaseVersion) releaseVersion.textContent = label;
+    }
     const assets = data.assets || [];
-    downloadCards.forEach((card) => {
+    cards.forEach((card) => {
       const kind = card.dataset.os;
       const asset = pickAsset(assets, kind);
       const link = card.querySelector("[data-download]");
@@ -1091,16 +1101,30 @@ function floatShape(kind) {
       const v = await uaData.getHighEntropyValues(["architecture"]);
       const arch = String(v.architecture || "").toLowerCase();
       if (!/^(arm|arm64|aarch64)$/.test(arch)) return;
-      downloadCards.forEach((card) => {
+      [...downloadCards, ...companionCards].forEach((card) => {
         const os = card.dataset.os || "";
-        if (os === "linux-arm64" || os === "agent-linux-arm64") {
+        if (os === "linux-arm64" || os === "agent-linux-arm64" || os === "companion-linux-arm64") {
           card.classList.add("recommended");
-        } else if (os === "linux" || os === "agent-linux") {
+        } else if (os === "linux" || os === "agent-linux" || os === "companion-linux") {
           card.classList.remove("recommended");
         }
       });
     } catch (_) {
       /* high-entropy client hints are optional */
+    }
+  }
+
+  async function refreshCompanionRelease() {
+    if (!companionCards.length) return;
+    try {
+      const res = await fetch(COMPANION_RELEASES_API, {
+        headers: { Accept: "application/vnd.github+json" },
+        cache: "no-store",
+      });
+      if (!res.ok) return;
+      paintRelease(newestBuild(await res.json()), companionCards, false);
+    } catch (_) {
+      /* keep the release-page links */
     }
   }
 
@@ -1110,11 +1134,17 @@ function floatShape(kind) {
       downloadCards.forEach((card) => {
         card.classList.toggle("recommended", card.dataset.os === detected);
       });
+      companionCards.forEach((card) => {
+        const target = String(card.dataset.os || "").replace(/^companion-/, "");
+        card.classList.toggle("recommended", target === detected);
+      });
     }
     refineArm64();
     refreshRelease();
+    refreshCompanionRelease();
     /* Keep an open page current when a new rolling build is published. */
     setInterval(refreshRelease, 10 * 60 * 1000);
+    setInterval(refreshCompanionRelease, 10 * 60 * 1000);
   }
 
   /* ------------------------------------------------------------ */
