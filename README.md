@@ -22,3 +22,16 @@ Open <http://127.0.0.1:8080>.
 
 Every push to `main` deploys through `.github/workflows/pages.yml`.
 For a fork, enable **Settings → Pages → Source: GitHub Actions**.
+
+## Companion downloads and behavior (2026-12-02)
+
+- Companion releases are rolling immutable tags plus `main-latest`, with
+  Android APK and desktop installers for Linux x64/arm64, macOS, and Windows.
+- Desktop companions use a persistent WebSocket harness with HTTP fallback;
+  Android remains a WebView companion without a native shell harness.
+- Companion workspace defaults to the user home and can be changed from the
+  companion menu while connected.
+- Farm-managed OpenCode-style plugins work without installing OpenCode; the
+  companion supplies compatibility shims and installs plugin deps locally.
+- Companion-created `artifacts/` files appear in the Assistant Artifacts tab
+  alongside Open Terminal artifacts.
