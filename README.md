@@ -7,7 +7,7 @@ The static marketing site for [Llama RPC Farm](https://github.com/dakotacookson/
   sub-agents, cron/event/heartbeat automations, notifications, and companion
   connection/update flows.
 - Plain `index.html`, `styles.css`, and `main.js`.
-- Animated dot-matrix backdrop, responsive layout, theme studio, farm + peer-agent downloads (Linux x64/arm64 incl. Raspberry Pi), one-command quickstart + Docker, Assistant/Open Terminal/addon coverage, and the expanded `farmctl` showcase.
+- Animated dot-matrix backdrop, responsive layout, theme studio, farm + peer-agent downloads (Linux x64/arm64 incl. Raspberry Pi), one-command quickstart + Docker, Harness/Open Terminal/addon coverage, and the expanded `farmctl` showcase.
 - Downloads resolve from the latest GitHub release at runtime and refresh every 10 minutes; the `main-latest` pointer release is ignored so asset-less releases never win.
 - Farm and agent one-line installers support Linux/macOS and Windows PowerShell.
 - `docs.html` pulls Markdown directly from the main branch and renders it in the site’s own reading layout.
@@ -36,7 +36,7 @@ For a fork, enable **Settings → Pages → Source: GitHub Actions**.
   companion menu while connected.
 - Farm-managed OpenCode-style plugins work without installing OpenCode; the
   companion supplies compatibility shims and installs plugin deps locally.
-- Companion-created `artifacts/` files appear in the Assistant Artifacts tab
+- Companion-created `artifacts/` files appear in the Harness Artifacts tab
   alongside Open Terminal artifacts.
 
 ## License
