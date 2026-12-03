@@ -39,3 +39,9 @@ For a fork, enable **Settings → Pages → Source: GitHub Actions**.
 ## License
 
 AGPL-3.0. See [LICENSE](LICENSE).
+
+## Staging
+
+Push to `staging` builds a downloadable `site-stage.zip` artifact in the
+**Stage site** workflow. It does not deploy to GitHub Pages. Promote staging to
+main only after testing the artifact locally.
