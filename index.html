@@ -37,6 +37,7 @@
         <a href="#platform">Platform</a>
         <a href="#features">Features</a>
         <a href="#assistant">Assistant</a>
+        <a href="#agentic">Agentic</a>
         <a href="#addons">Addons</a>
         <a href="#themes">Themes</a>
         <a href="#quickstart">Quickstart</a>
@@ -303,7 +304,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M4 5h16v11H8l-4 4V5Zm4 4h8M8 12h5"/></svg>
           </div>
           <h3>One assistant, real tools</h3>
-          <p>A per-user Assistant across chat, vision, audio dictation, document memory, Skills, MCP tools, and an optional sandboxed terminal. It renders content inline by default, asks structured questions with option cards whenever its confidence about your intent is below 0.8, spawns parallel sub-agents within the model's real slot and per-slot context budget (with a live Agents view), exposes the exact dynamic system prompt for inspection (and lets you append your own), and provides syntax-highlighted code in every language, Mermaid diagrams, thinking, tool traces, bulk-selectable artifacts (zip download), and encrypted history — all scoped to the signed-in user. The same Assistant is available as a thin Android or desktop shell via the <a href="https://github.com/dakotacookson/llama-farm-chat-companion/releases" target="_blank" rel="noreferrer">companion apps</a>.</p>
+          <p>A per-user Assistant across chat, vision, audio dictation, document memory, Skills, MCP tools, and an optional sandboxed terminal. It renders content inline by default, asks structured questions with option cards whenever its confidence about your intent is below 0.5, spawns parallel sub-agents within the model's real slot and per-slot context budget (with a live Agents view), exposes the exact dynamic system prompt for inspection (and lets you append your own), and provides syntax-highlighted code in every language, Mermaid diagrams, thinking, tool traces, bulk-selectable artifacts (zip download), and encrypted history — all scoped to the signed-in user. The same Assistant is available as a thin Android or desktop shell via the <a href="https://github.com/dakotacookson/llama-farm-chat-companion/releases" target="_blank" rel="noreferrer">companion apps</a>.</p>
         </article>
       </div>
 
@@ -372,7 +373,7 @@
       <div class="section-intro reveal">
         <p class="eyebrow"><span class="eyebrow-index">+</span> Chat Assistant</p>
         <h2>One chat. Real tools.<br>Local or cloud models.</h2>
-        <p>A per-user Assistant with Skills, MCP tools, document memory, sub-agents, artifacts, and structured questions. Keep it on your own hardware or opt into Ollama Cloud models — gated per access key, with the key stored in the farm's secrets vault. The same Assistant runs in the Android and desktop companion apps.</p>
+        <p>A per-user Assistant with Skills, MCP tools, a PromptMD-backed prompt library, document memory, sub-agents, artifacts, structured questions, real LSP code intelligence, session search, and farm-owned cron/event/heartbeat automations. Keep it on your own hardware or opt into Ollama Cloud models — gated per user, group, and surface, with secrets in the farm vault. The same Assistant runs in the Android and desktop companion apps.</p>
       </div>
 
       <div class="addon-gallery">
@@ -399,11 +400,57 @@
       </div>
     </section>
 
+    <section class="section shell" id="agentic">
+      <div class="section-intro reveal">
+        <p class="eyebrow"><span class="eyebrow-index">+</span> Agentic systems</p>
+        <h2>More than chat.<br>Work that keeps going.</h2>
+        <p>The farm is the control plane for autonomous work: scheduled and event-driven jobs, heartbeats, notifications, delegated agents, desktop coding, and real tool execution. Everything is owner-scoped, budgeted, and visible.</p>
+      </div>
+      <div class="bento">
+        <article class="feature feature-wide reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8"/></svg>
+          </div>
+          <div><h3>Cron, one-time, event, and heartbeat automations</h3><p>Farm-owned scheduler (not OS cron) for sandbox commands, companion jobs, or full Assistant turns. Trigger on a schedule, a one-time date, or chat events; heartbeats return structured no-op/acted/needs-attention outcomes and persist state. Results land in the farm inbox and companion Alerts.</p></div>
+        </article>
+        <article class="feature feature-tall reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M8 9 5 12l3 3m8-6 3 3-3 3M13 5l-2 14"/></svg>
+          </div>
+          <div><h3>Real coding, not just code blocks</h3><p>Desktop workspace read/write/edit/patch, grep/glob, snapshots, git status/diff/branches/worktrees, and real LSP diagnostics, symbols, definitions, references, and hover. Fallback outline/reference tools work when a language server is absent.</p></div>
+        </article>
+        <article class="feature reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="none" stroke="currentColor" stroke-width="1.5" d="M8.5 7.5 11 15m4.5-7.5L13 15"/></svg>
+          </div>
+          <div><h3>Sub-agents with real slot budgets</h3><p>Parallel workers grounded in actual inference slots, each with its own context, tools, todos, and report. One chat slot is always reserved; a shared board keeps multi-agent plans and progress visible.</p></div>
+        </article>
+        <article class="feature reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M4 6h16v12H4zM8 10h8M8 14h5"/></svg>
+          </div>
+          <div><h3>Prompt library and slash commands</h3><p>Install from PromptMD, upload, or write private prompts. They appear as <code>/prompt-slug</code> commands and are expanded only when sent — prompt bodies are not injected into every turn. Prompt access is granted per key/group, with catalog access as a separate gate.</p></div>
+        </article>
+        <article class="feature reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M5 5h14v14H5zM8 9h8M8 13h5"/></svg>
+          </div>
+          <div><h3>Groups, apps, and catalogs</h3><p>Access is group-first: reusable grants for models, memory, tools, skills, prompts, plugins, and terminal. Separate app gates control the Assistant and each Farm Addon; catalogs are a narrower security gate so installed content can be used without permitting registry browsing.</p></div>
+        </article>
+        <article class="feature reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M4 15a8 8 0 1 1 16 0M8 15a4 4 0 1 1 8 0M12 15v5"/></svg>
+          </div>
+          <div><h3>Session search and memory nudges</h3><p>Search saved chats by text, or let the Assistant call <code>search_sessions</code> itself. With memory configured, periodic nudges ask it to save only durable preferences/decisions — never secrets or ordinary chat.</p></div>
+        </article>
+      </div>
+    </section>
+
     <section class="section shell" id="addons">
       <div class="section-intro reveal">
         <p class="eyebrow"><span class="eyebrow-index">+</span> Farm Addons</p>
-        <h2>One control plane.<br>MCP, Skills, Memory, and Terminals.</h2>
-        <p>Host MCP servers behind a single keyed endpoint, serve Agent Skills to any client from a scoped catalog, run a real retrieval stack with a live 3D memory visualizer, and give each user a Docker-managed Open Terminal sandbox with per-user artifacts. Every provider, collection, and sandbox is gated per access key.</p>
+        <h2>One control plane.<br>MCP, Skills, Prompts, Memory, and Terminals.</h2>
+        <p>Host MCP servers behind one keyed endpoint, serve Agent Skills and prompt templates from scoped catalogs, install farm-managed desktop plugins, run Qdrant + Obsidian memory with a live 3D visualizer, and give each user a Docker-managed Open Terminal sandbox. Every addon and catalog is separately gated by user, group, and access key.</p>
       </div>
 
       <div class="addon-gallery">
@@ -759,7 +806,7 @@
         <div>
           <p class="eyebrow small"><i class="live-dot"></i> Optional clients</p>
           <h3>The same Assistant, in a native window.</h3>
-          <p>The Android and desktop companions are thin shells around the farm Assistant. They connect over LAN or Tailscale, hide the rest of the dashboard, and keep the model, tools, memory, and agents on your farm.</p>
+          <p>The Android and desktop companions are thin shells around the farm Assistant. They connect over LAN or Tailscale, hide the rest of the dashboard, and keep models, tools, memory, and agents on your farm. Desktop companions add workspace files, native shell, LSP code intelligence, farm-managed plugins, and an in-app stable-release updater; Android remains a sideloaded WebView companion.</p>
         </div>
         <div class="agent-points">
           <span>Android + Windows + Linux + macOS</span>
