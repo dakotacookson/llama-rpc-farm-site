@@ -1,0 +1,47 @@
+name: Stage site
+
+on:
+  push:
+    branches: [staging]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate static site files
+        run: |
+          set -euo pipefail
+          test -f index.html
+          test -f styles.css
+          test -f main.js
+          test -f docs.html
+          python3 - <<'PY'
+          import pathlib
+          for p in ("index.html", "docs.html"):
+              text = pathlib.Path(p).read_text(encoding="utf-8")
+              if "AGPL-3.0" not in text and p == "index.html":
+                  raise SystemExit("index.html missing AGPL-3.0 label")
+          print("static site files look good")
+          PY
+      - name: Package stage site
+        run: |
+          set -euo pipefail
+          rm -rf stage-site
+          mkdir -p stage-site
+          cp -a index.html styles.css main.js docs.html docs.css docs.js assets stage-site/
+          cat > stage-site/STAGING.txt <<EOF
+          Llama RPC Farm site — staging build
+          Commit: ${GITHUB_SHA}
+          Run: ${GITHUB_RUN_NUMBER}
+          This is not deployed to production GitHub Pages.
+          EOF
+          (cd stage-site && zip -qr ../llama-rpc-farm-site-stage.zip .)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-stage
+          path: llama-rpc-farm-site-stage.zip

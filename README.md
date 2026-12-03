@@ -3,6 +3,9 @@
 The static marketing site for [Llama RPC Farm](https://github.com/dakotacookson/Llama-RPC-Farm).
 
 - No backend, no build step, no framework.
+- Covers the agentic layer: prompt library, LSP coding, groups/app/catalog gates,
+  sub-agents, cron/event/heartbeat automations, notifications, and companion
+  connection/update flows.
 - Plain `index.html`, `styles.css`, and `main.js`.
 - Animated dot-matrix backdrop, responsive layout, theme studio, farm + peer-agent downloads (Linux x64/arm64 incl. Raspberry Pi), one-command quickstart + Docker, Assistant/Open Terminal/addon coverage, and the expanded `farmctl` showcase.
 - Downloads resolve from the latest GitHub release at runtime and refresh every 10 minutes; the `main-latest` pointer release is ignored so asset-less releases never win.
@@ -39,3 +42,9 @@ For a fork, enable **Settings → Pages → Source: GitHub Actions**.
 ## License
 
 AGPL-3.0. See [LICENSE](LICENSE).
+
+## Staging
+
+Push to `staging` builds a downloadable `site-stage.zip` artifact in the
+**Stage site** workflow. It does not deploy to GitHub Pages. Promote staging to
+main only after testing the artifact locally.
