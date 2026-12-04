@@ -26,7 +26,7 @@ Open <http://127.0.0.1:8080>.
 Every push to `main` deploys through `.github/workflows/pages.yml`.
 For a fork, enable **Settings → Pages → Source: GitHub Actions**.
 
-## Companion downloads and behavior (2026-12-02)
+## Companion downloads and behavior
 
 - Companion releases are rolling immutable tags plus `main-latest`, with
   Android APK and desktop installers for Linux x64/arm64, macOS, and Windows.
@@ -38,6 +38,12 @@ For a fork, enable **Settings → Pages → Source: GitHub Actions**.
   companion supplies compatibility shims and installs plugin deps locally.
 - Companion-created `artifacts/` files appear in the Harness Artifacts tab
   alongside Open Terminal artifacts.
+- Pairing uses a one-time HTTPS QR/deep link carrying the TLS fingerprint;
+  login-only setup trusts a self-signed farm on first use and pins it.
+- The companion shares auth with the LRF TUI, and the Update button refreshes
+  the bundled TUI on the next app start.
+- Provider presets cover Ollama Cloud, OpenRouter, OpenAI, DeepSeek, Qwen,
+  Gemini, OpenCode, and Anthropic via a farm-managed bridge.
 
 ## License
 
