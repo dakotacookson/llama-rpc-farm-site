@@ -26,6 +26,23 @@ Open <http://127.0.0.1:8080>.
 Every push to `main` deploys through `.github/workflows/pages.yml`.
 For a fork, enable **Settings → Pages → Source: GitHub Actions**.
 
+## Harness UX and reliability
+
+- The Harness assistant can be named per user; the name is injected into the
+  dynamic system prompt so it introduces itself correctly.
+- A comprehensive, access-aware **Help & docs** modal (`?`) covers every tab,
+  including the terminal UI and troubleshooting.
+- The **User** page copies an API key, gateway URL, or both via a segmented
+  switcher with adaptive copy.
+- **Settings → Theme → Motion** toggles the animated background (calm mode) and
+  remembers the choice per device; it also honors `prefers-reduced-motion`.
+- Live sync reconnects automatically on both web and TUI. Interrupted model
+  replies are detected (missing terminal frame), saved server-side when they
+  finish, and offered as Retry in the web Harness or `/retry` in the TUI, backed
+  by a local outbox.
+- Download jobs have a real **Retry** endpoint that re-plans the bundle and
+  resumes only the missing files.
+
 ## Companion downloads and behavior
 
 - Companion releases are rolling immutable tags plus `main-latest`, with
