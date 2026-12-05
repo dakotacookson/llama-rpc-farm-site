@@ -42,6 +42,11 @@ For a fork, enable **Settings → Pages → Source: GitHub Actions**.
   by a local outbox.
 - Download jobs have a real **Retry** endpoint that re-plans the bundle and
   resumes only the missing files.
+- Long chats compact with a model-written **rolling summary** (or opt-in plain
+  truncation) instead of silently dropping old turns.
+- Sub-agents can coordinate live through a run-scoped **message bus**; a final
+  **code-reviewer agent** reviews any card that changed files and lands it on a
+  PASS verdict, or blocks it with findings on a FAIL.
 
 ## Companion downloads and behavior
 
