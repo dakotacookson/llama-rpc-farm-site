@@ -47,6 +47,14 @@ For a fork, enable **Settings → Pages → Source: GitHub Actions**.
 - Sub-agents can coordinate live through a run-scoped **message bus**; a final
   **code-reviewer agent** reviews any card that changed files and lands it on a
   PASS verdict, or blocks it with findings on a FAIL.
+- **Cloud Harnesses**: run a chat on an external ACP agent — Claude Code,
+  Codex, Cursor, Kiro, GitHub Copilot, Antigravity, or OpenCode — hosted on a
+  connected machine. Each active harness is its own provider in the model
+  picker and advertises its own model list dynamically. The farm brokers the
+  session and streams it into the same transcript, injects Skills, selected MCP
+  upstreams, farm tools, and chat history, and uses the normal approval modal.
+  Harnesses are gated per access key; an offline host fails over to another
+  configured host, then refuses explicitly if none is usable.
 
 ## Companion downloads and behavior
 
