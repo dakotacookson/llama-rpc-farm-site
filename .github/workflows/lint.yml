@@ -1,0 +1,29 @@
+name: Lint
+
+on:
+  push:
+    branches: [main, staging]
+  pull_request:
+    branches: [main, staging]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    # Report-only: surfaces issues without blocking.
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: ESLint
+        run: npx --yes eslint@9 . || true
+      - name: Prettier check
+        run: npx --yes prettier@3 --check "**/*.{html,css,js,md}" || true
+      - name: html-validate
+        run: npx --yes html-validate "*.html" || true
+      - name: stylelint
+        run: npx --yes --package stylelint@16 --package stylelint-config-standard stylelint "**/*.css" || true
